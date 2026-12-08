@@ -1,45 +1,61 @@
-<div class="paper">
-  <p class="title"><b>[{{ include.tag }}] {{ include.paper.title }}</b></p>
-  {% if include.short and include.paper.authors_short %}
-    <p class="authors">{{ include.paper.authors_short }}</p>
-  {% else %}
-    <p class="authors">{{ include.paper.authors }}</p>
+{% comment %}
+  Publication card: thumbnail on the left, text on the right; stacks into one column on phones.
+  Params: paper, tag, short. Uses the first entry of paper.figure as the thumbnail;
+  an .mp4 figure becomes a muted looping video (plays only while visible) with paper.figure_poster as its poster.
+{% endcomment %}
+{% assign thumb = "" %}
+{% if include.paper.figure %}
+  {% assign thumb = include.paper.figure | split: "," | first %}
+{% endif %}
+{% assign thumb_link = include.paper.website | default: include.paper.arxiv | default: include.paper.paper_pdf %}
+<div class="paper paper-fig{% if thumb == "" %} no-thumb{% endif %}">
+  {% if thumb != "" %}
+    {% if thumb_link %}<a class="paper-thumb" href="{{ thumb_link }}" target="_blank">{% else %}<span class="paper-thumb">{% endif %}
+      {% if thumb contains ".mp4" %}
+        <video muted loop playsinline preload="none"{% if include.paper.figure_poster %} poster="{{ include.paper.figure_poster | prepend: site.baseurl }}"{% endif %} aria-label="{{ include.paper.title | strip_html }} overview video">
+          <source src="{{ thumb | prepend: site.baseurl }}" type="video/mp4">
+        </video>
+      {% else %}
+        <img src="{{ thumb | prepend: site.baseurl }}" alt="{{ include.paper.title | strip_html }} figure" loading="lazy">
+      {% endif %}
+    {% if thumb_link %}</a>{% else %}</span>{% endif %}
   {% endif %}
-  <p class="venue"><i>{{ include.paper.venue }}</i></p>
-  {% if include.paper.venue2 %}
-    <p class="venue"><i>{{ include.paper.venue2 }}</i></p>
-  {% endif %}
-  <div class="paper-buttons">
-    {% if include.paper.paper_pdf %}
-      <a class="button" href="{{ include.paper.paper_pdf | prepend: site.baseurl }}" target="_blank"><i class="fa fa-file-pdf-o" aria-hidden="true"></i>Paper</a>
+  <div class="paper-body">
+    <p class="title"><b>[{{ include.tag }}] {{ include.paper.title }}</b></p>
+    {% if include.short and include.paper.authors_short %}
+      <p class="authors">{{ include.paper.authors_short }}</p>
+    {% else %}
+      <p class="authors">{{ include.paper.authors }}</p>
     {% endif %}
-
-    {% if include.paper.arxiv %}
-      <a class="button" href="{{ include.paper.arxiv | prepend: site.baseurl }}" target="_blank"><i class="fa fa-file-text-o" aria-hidden="true"></i>Arxiv</a>
+    <p class="venue"><i>{{ include.paper.venue }}</i></p>
+    {% if include.paper.venue2 %}
+      <p class="venue"><i>{{ include.paper.venue2 }}</i></p>
     {% endif %}
-
-    {% if include.paper.slides %}
-      <a class="button" href="{{ include.paper.slides | prepend: site.baseurl }}" target="_blank"><i class="fa fa-file-powerpoint-o" aria-hidden="true"></i>Slides</a>
-    {% endif %}
-
-    {% if include.paper.website %}
-      <a class="button" href="{{ include.paper.website | prepend: site.baseurl }}" target="_blank"><i class="fa fa-globe" aria-hidden="true"></i>Website</a>
-    {% endif %}
-
-    {% if include.paper.poster %}
-      <a class="button" href="{{ include.paper.poster | prepend: site.baseurl }}" target="_blank"><i class="fa fa-picture-o" aria-hidden="true"></i>Poster</a>
-    {% endif %}
-
-    {% if include.paper.video %}
-      <a class="button" href="{{ include.paper.video }}" target="_blank"><i class="fa fa-video-camera" aria-hidden="true"></i>Video</a>
-    {% endif %}
-
-    {% if include.paper.code %}
-      <a class="button" href="{{ include.paper.code }}" target="_blank"><i class="fa fa-github" aria-hidden="true"></i>Code</a>
-    {% endif %}
-
-    {% if include.paper.data %}
-      <a class="button" href="{{ include.paper.data }}" target="_blank"><i class="fa fa-database" aria-hidden="true"></i>Data</a>
-    {% endif %}
+    <div class="paper-buttons">
+      {% if include.paper.paper_pdf %}
+        <a class="button" href="{{ include.paper.paper_pdf | prepend: site.baseurl }}" target="_blank"><i class="fa fa-file-pdf-o" aria-hidden="true"></i>Paper</a>
+      {% endif %}
+      {% if include.paper.arxiv %}
+        <a class="button" href="{{ include.paper.arxiv | prepend: site.baseurl }}" target="_blank"><i class="fa fa-file-text-o" aria-hidden="true"></i>Arxiv</a>
+      {% endif %}
+      {% if include.paper.slides %}
+        <a class="button" href="{{ include.paper.slides | prepend: site.baseurl }}" target="_blank"><i class="fa fa-file-powerpoint-o" aria-hidden="true"></i>Slides</a>
+      {% endif %}
+      {% if include.paper.website %}
+        <a class="button" href="{{ include.paper.website | prepend: site.baseurl }}" target="_blank"><i class="fa fa-globe" aria-hidden="true"></i>Website</a>
+      {% endif %}
+      {% if include.paper.poster %}
+        <a class="button" href="{{ include.paper.poster | prepend: site.baseurl }}" target="_blank"><i class="fa fa-picture-o" aria-hidden="true"></i>Poster</a>
+      {% endif %}
+      {% if include.paper.video %}
+        <a class="button" href="{{ include.paper.video }}" target="_blank"><i class="fa fa-video-camera" aria-hidden="true"></i>Video</a>
+      {% endif %}
+      {% if include.paper.code %}
+        <a class="button" href="{{ include.paper.code }}" target="_blank"><i class="fa fa-github" aria-hidden="true"></i>Code</a>
+      {% endif %}
+      {% if include.paper.data %}
+        <a class="button" href="{{ include.paper.data }}" target="_blank"><i class="fa fa-database" aria-hidden="true"></i>Data</a>
+      {% endif %}
+    </div>
   </div>
 </div>
