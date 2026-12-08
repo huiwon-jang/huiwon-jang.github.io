@@ -89,6 +89,25 @@ $(document).ready(function() {
   }
 
 
+  // Publication thumbnails that are videos: load and play only while on screen.
+  function initThumbVideos() {
+    var videos = document.querySelectorAll('.paper-thumb video');
+    if (!videos.length) return;
+    if (!('IntersectionObserver' in window)) {
+      videos.forEach(function (v) { v.play().catch(function () {}); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { if (v.paused) { v.play().catch(function () {}); } }
+        else if (!v.paused) { v.pause(); }
+      });
+    }, { threshold: 0.25 });
+    videos.forEach(function (v) { io.observe(v); });
+  }
+  initThumbVideos();
+
   init();
 
 });

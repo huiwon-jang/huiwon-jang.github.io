@@ -59,7 +59,8 @@ h4 {
 .paper-fig .paper-thumb {
   display: block;
   min-width: 0; }
-.paper-fig .paper-thumb img {
+.paper-fig .paper-thumb img,
+.paper-fig .paper-thumb video {
   display: block;
   width: 100%;
   height: auto;

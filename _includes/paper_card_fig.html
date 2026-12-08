@@ -1,6 +1,7 @@
 {% comment %}
   Paper card with a thumbnail on the left (text on the right); stacks on phones.
-  Params: paper, tag, short. Uses the first entry of paper.figure as the thumbnail.
+  Params: paper, tag, short. Uses the first entry of paper.figure as the thumbnail;
+  an .mp4 figure becomes a muted looping video (plays only while visible) with paper.figure_poster as its poster.
 {% endcomment %}
 {% assign thumb = "" %}
 {% if include.paper.figure %}
@@ -10,7 +11,13 @@
 <div class="paper paper-fig{% if thumb == "" %} no-thumb{% endif %}">
   {% if thumb != "" %}
     {% if thumb_link %}<a class="paper-thumb" href="{{ thumb_link }}" target="_blank">{% else %}<span class="paper-thumb">{% endif %}
-      <img src="{{ thumb | prepend: site.baseurl }}" alt="{{ include.paper.title | strip_html }} figure" loading="lazy">
+      {% if thumb contains ".mp4" %}
+        <video muted loop playsinline preload="none"{% if include.paper.figure_poster %} poster="{{ include.paper.figure_poster | prepend: site.baseurl }}"{% endif %} aria-label="{{ include.paper.title | strip_html }} overview video">
+          <source src="{{ thumb | prepend: site.baseurl }}" type="video/mp4">
+        </video>
+      {% else %}
+        <img src="{{ thumb | prepend: site.baseurl }}" alt="{{ include.paper.title | strip_html }} figure" loading="lazy">
+      {% endif %}
     {% if thumb_link %}</a>{% else %}</span>{% endif %}
   {% endif %}
   <div class="paper-body">
