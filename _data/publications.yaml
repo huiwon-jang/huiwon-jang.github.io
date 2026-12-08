@@ -14,8 +14,7 @@ papers:
     website: "https://huiwon-jang.github.io/FRED/"
     code: "https://github.com/suhyeok-jang/FRED"
     arxiv: "https://arxiv.org/abs/2610.30320"
-    figure: "/assets/publications/2026_FRED/fred_overview.mp4"
-    figure_poster: "/assets/publications/2026_FRED/fred_overview_poster.jpg"
+    figure: "/assets/publications/2026_FRED/main_fig.png"
     selected: y
 
   - title: "RLDX-1 Technical Report"
