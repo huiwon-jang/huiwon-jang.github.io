@@ -6,7 +6,7 @@ papers:
     code: "https://github.com/jun-brro/h2rb-code"
     arxiv: "https://arxiv.org/abs/2611.04391"
     figure: "/assets/publications/2026_H2RB/main_fig.png"
-    selected: n
+    selected: y
 
   - title: "Self-Distilling Future Video Representations for World Action Models"
     authors: "<b><u>Huiwon Jang</u>*</b>, <a href='https://suhyeok-jang.github.io/'>Suhyeok Jang*</a>, Hyeonmo Kang, Seungku Kim, <a href='https://alinlab.kaist.ac.kr/shin.html'>Jinwoo Shin</a>, <a href='https://sihyun.me/'>Sihyun Yu</a>"
@@ -54,7 +54,7 @@ papers:
     website: "https://huiwon-jang.github.io/contextvla/"
     code: "https://github.com/huiwon-jang/ContextVLA"
     arxiv: "https://arxiv.org/abs/2510.04246"
-    figure: "/assets/publications/2025_ContextVLA/main_fig_1.png,/assets/publications/2025_ContextVLA/main_fig_2.png"
+    figure: "/assets/publications/2025_ContextVLA/main_fig.png"
     selected: y
 
   - title: "Robot-R1: Reinforcement Learning for Enhanced Embodied Reasoning in Robotics"

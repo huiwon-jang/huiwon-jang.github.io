@@ -47,6 +47,35 @@ h4 {
   margin-right: 6px;
   font-size: 12px;
   color: inherit; }
+/* Paper card with a thumbnail (used by /temp/ preview). */
+.paper-fig {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-bottom: 24px; }
+.paper-fig.no-thumb {
+  grid-template-columns: minmax(0, 1fr); }
+.paper-fig .paper-thumb {
+  display: block;
+  min-width: 0; }
+.paper-fig .paper-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid #e5e5e5;
+  background: #fff; }
+.paper-fig .paper-body {
+  min-width: 0; }
+.paper-fig .paper-body .title {
+  overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .paper-fig {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px; }
+  .paper-fig .paper-thumb {
+    max-width: 360px; } }
 .section-header {
   text-transform: uppercase;
   font-size: 1.5rem;

@@ -1,0 +1,146 @@
+---
+layout: default
+---
+{% comment %} Preview of the publication list with thumbnails (served at /temp/). {% endcomment %}
+<!-- ========== About ========== -->
+<div class="docs-section" id="about">
+  <h4>About</h4>
+    <p>
+      I am a PhD student at Korea Advanced Institute of Science and Technology (<a href="https://www.kaist.ac.kr/en/">KAIST</a>), advised by Prof. <a href="https://alinlab.kaist.ac.kr/shin.html">Jinwoo Shin</a>.
+      Prior to this, I received B.S. in Mathematical Science and Computer Science at KAIST in 2023.
+      My research interests lie in representation learning and generative models, with a focus on robot foundation models that generalize across diverse and complex tasks.
+      Recently, I have been particularly focused on developing generalist robot policies.
+      As part of this, I had the opportunity to co-lead the development of RLDX-1, a robot foundation model trained at scale.
+
+      My current work focuses on representation learning for video model-based robot policies (i.e., World Action Models), 
+      including improving the representations learned by video diffusion models and leveraging human video data to learn representations that transfer from human behavior to robotic manipulation.
+    </p>
+</div>
+
+<!-- ========== PUBLICATIONS ========== -->
+<div class="docs-section" id="publications">
+  <h4>Publications</h4>
+
+  <ul class="tab-nav">
+    <li><div class="button active" data-ref="#papers-selected">Selected</div></li>
+    <li><div class="button" data-ref="#papers-all">All</div></li>
+  </ul>
+
+  {% comment %}
+    Publication tags, numbered oldest-first like [C1], [C2], ...
+      T: technical report
+      C: main conference (NeurIPS / ICLR / ICML / CVPR / ECCV / ICCV / CoRL)
+      W: workshop that is not a main-conference paper
+      P: everything else (arXiv preprint)
+  {% endcomment %}
+  {% assign papers = site.data.publications.papers %}
+  {% assign n_c = 0 %}{% assign n_w = 0 %}{% assign n_t = 0 %}{% assign n_p = 0 %}
+  {% assign tag_list = "" %}
+  {% for paper in papers reversed %}
+    {% assign v = paper.venue | downcase %}
+    {% if v contains "technical report" %}
+      {% assign n_t = n_t | plus: 1 %}{% assign tag = "T" | append: n_t %}
+    {% elsif v contains "neurips 20" or v contains "iclr 20" or v contains "icml 20" or v contains "cvpr 20" or v contains "eccv 20" or v contains "iccv 20" or v contains "corl 20" %}
+      {% assign n_c = n_c | plus: 1 %}{% assign tag = "C" | append: n_c %}
+    {% elsif v contains "workshop" or v contains "neuripsw" or v contains "iclrw" or v contains "icmlw" or v contains "cvprw" or v contains "eccvw" or v contains "iccvw" or v contains "corlw" %}
+      {% assign n_w = n_w | plus: 1 %}{% assign tag = "W" | append: n_w %}
+    {% else %}
+      {% assign n_p = n_p | plus: 1 %}{% assign tag = "P" | append: n_p %}
+    {% endif %}
+    {% assign tag_list = tag_list | append: tag | append: "," %}
+  {% endfor %}
+  {% assign tags = tag_list | split: "," %}
+  {% assign last_idx = papers.size | minus: 1 %}
+
+  <div class="tab-content">
+    <div class="tab-pane active" id="papers-selected">
+      {% for paper in papers %}
+        {% if paper.selected == "y" %}
+          {% assign ti = last_idx | minus: forloop.index0 %}
+          {% assign tag = tags[ti] %}
+          {% include paper_card_fig.html paper=paper tag=tag short=true %}
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="tab-pane" id="papers-all">
+      {% for paper in papers %}
+        {% assign ti = last_idx | minus: forloop.index0 %}
+        {% assign tag = tags[ti] %}
+        {% include paper_card_fig.html paper=paper tag=tag %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- ========== Education ========== -->
+<div class="docs-section" id="education">
+  <h4>Education</h4>
+        <div class="paper">
+          <p class="title"><b>Korea Advanced Institute of Science and Technology (KAIST)<b style="float:right;">Mar. 2023 - Present</b></b></p>
+          <p>PhD. Student in Artificial Intelligence</p>
+        </div>
+        <div class="paper">
+          <p class="title"><b>Korea Advanced Institute of Science and Technology (KAIST)<b style="float:right;">Mar. 2019 - Feb. 2023</b></b></p>
+          <p>B.S. in Mathematical Science and Computer Science</p>
+        </div>
+</div>
+
+<!-- ========== Experience ========== -->
+<div class="docs-section" id="experience">
+  <h4>Experience</h4>
+        <div class="paper">
+          <p class="title"><b>Visiting Research Fellow<b style="float:right;">Jun. 2025 - </b></b></p>
+          <a href="https://www.rlwrld.ai/">RLWRLD</a>
+          <p>Co-leading research on RLDX-1</p>
+        </div>
+        <div class="paper">
+          <p class="title"><b>AI Research Intern<b style="float:right;">Oct. 2022 - Oct. 2023</b></b></p>
+          <a href="https://i-sens.com/">i-SENS</a>
+        </div>
+</div>
+
+<!-- ========== Academic Services ========== -->
+<div class="docs-section" id="services">
+  <h4>Academic Services</h4>
+        <div class="paper">
+          <p class="title"><b>Conference Reviewer</b>, IJCAI'23; NeurIPS'24-26; ICLR'25-26; ICML'25-26; CVPR'25-26; ICCV'25; ECCV'26; AISTATS'25 </p>
+        </div>
+        <div class="paper">
+          <p class="title"><b>Journal Reviewer</b>, IJCV </p>
+        </div>
+</div>
+
+
+<!-- ========== Honors & Awards ========== -->
+<div class="docs-section" id="honors">
+  <h4>Honors & Awards</h4>
+        <div class="paper">
+          <p class="title"><b>Travel Award</b>, International Conference on Machine Learning (ICML) 2024<b style="float:right;">Jul. 2024</b></p>
+        </div>
+        <div class="paper">
+          <p class="title"><b>Travel Award</b>, Conference on Neural Information Processing Systems (NeurIPS) 2023 <b style="float:right;">Dec. 2023</b></p>
+        </div>
+        <div class="paper">
+          <p class="title"><b>Travel Award</b>, International Conference on Learning Representations (ICLR) 2023 <b style="float:right;">May. 2023</b></p>
+        </div>
+        <div class="paper">
+          <p class="title"><b>Recipient</b>, Google Conference Scholarships (APAC)<b style="float:right;">May. 2023</b></p>
+        </div>
+</div>
+
+<!-- ========== Invited Talks ========== -->
+<div class="docs-section" id="talks">
+  <h4>Invited Talks</h4>
+        <div class="paper">
+          <p class="title"><b>Modality-Agnostic Self-Supervised Learning with Meta-Learned Masked Auto-Encoder</b></p>
+          <p>Samsung Electronics Device Solution (DS)<b style="float:right;">Oct. 2024</b></p>
+          <p>Samsung AI Forum (SAIF) 2023<b style="float:right;">Nov. 2023</b></p>
+          <p>Samsung Advanced Institue of Technology (SAIT)<b style="float:right;">Jun. 2023</b></p>
+        </div>
+        <div class="paper">
+          <p class="title"><b>Unsupervised Meta-learning via Few-shot Pseudo-supervised Contrastive Learning</b></p>
+          <p>International Conference on Learning Representations (ICLR)<b style="float:right;">May. 2023</b></p>
+        </div>
+</div>
+
