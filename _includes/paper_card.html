@@ -1,10 +1,10 @@
 {% comment %}
   Publication card: thumbnail on the left, text on the right; stacks into one column on phones.
-  Params: paper, tag, short. Uses the first entry of paper.figure as the thumbnail;
+  Params: paper, tag, short, nothumb. Uses the first entry of paper.figure as the thumbnail (none when nothumb=true);
   an .mp4 figure becomes a muted looping video (plays only while visible) with paper.figure_poster as its poster.
 {% endcomment %}
 {% assign thumb = "" %}
-{% if include.paper.figure %}
+{% if include.paper.figure and include.nothumb != true %}
   {% assign thumb = include.paper.figure | split: "," | first %}
 {% endif %}
 {% assign thumb_link = include.paper.website | default: include.paper.arxiv | default: include.paper.paper_pdf %}
