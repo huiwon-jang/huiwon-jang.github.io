@@ -10,7 +10,7 @@ Academic homepage for Huiwon Jang (KAIST PhD student), hosted via GitHub Pages a
 
 ### Main site (Jekyll-based)
 
-- `index.html` — Main page content using `layout: default`. Sections: About, Publications, Education, Experience, Academic Services, Honors & Awards, Invited Talks.
+- `index.html` — Main page content using `layout: default`. Sections: About, Publications, Education, Experience, Academic Services.
 - `_layouts/default.html` — Base HTML template. Loads profile info from `site.data.main_info`, includes navbar, footer, and Google Analytics.
 - `_layouts/project.html` — Template for individual project pages (extends default).
 - `_data/main_info.yaml` — Name, title, email, profile pic path, CV path, social links.
