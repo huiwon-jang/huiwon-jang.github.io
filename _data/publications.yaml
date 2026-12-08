@@ -1,4 +1,22 @@
 papers:
+  - title: "Human-to-Robot Transfer via Bridging Representation and Action Space in VLAs"
+    authors: "<a href='https://junhyeong-park.me/'>Junhyeong Park</a>, Wook Jung, <a href='https://ismty0805.github.io/'>Taeyoung Kim</a>, <b><u>Huiwon Jang</u></b>, <a href='https://alinlab.kaist.ac.kr/shin.html'>Jinwoo Shin</a>"
+    venue: "CoRLW-Scaling H2R 2026, <b><span style='color:red;'>Oral Presentation</span></b>"
+    website: "https://junhyeong-park.me/h2rb/"
+    code: "https://github.com/jun-brro/h2rb-code"
+    arxiv: "https://arxiv.org/abs/2611.04391"
+    figure: "/assets/publications/2026_H2RB/main_fig.png"
+    selected: n
+
+  - title: "Self-Distilling Future Video Representations for World Action Models"
+    authors: "<b><u>Huiwon Jang</u>*</b>, <a href='https://suhyeok-jang.github.io/'>Suhyeok Jang*</a>, Hyeonmo Kang, Seungku Kim, <a href='https://alinlab.kaist.ac.kr/shin.html'>Jinwoo Shin</a>, <a href='https://sihyun.me/'>Sihyun Yu</a>"
+    venue: "Arxiv preprint, 2026"
+    website: "https://huiwon-jang.github.io/FRED/"
+    code: "https://github.com/suhyeok-jang/FRED"
+    arxiv: "https://arxiv.org/abs/2610.30320"
+    figure: "/assets/publications/2026_FRED/main_fig.png"
+    selected: y
+
   - title: "RLDX-1 Technical Report"
     authors: "<b><u>Huiwon Jang</u>*§</b>, <a href='https://kingdy2002.github.io/'>Dongyoung Kim*§</a>, <a href='https://myungkyukoo.github.io/'>Myungkyu Koo*</a>, <a href='https://suhyeok-jang.github.io/'>Suhyeok Jang*</a>, <a href='https://ismty0805.github.io/'>Taeyoung Kim*</a>,  Beomjun Kim, Byungjun Yoon, Changsung Jang, Daewon Choi, Dongsu Han, Donguk Lee, Heeseung Kwon, Hojin Jeon, Jaehyun Kang, Jaekyoung Bae, Jihyuk Lee, Jimin Lee, John Won, Joonwoo Ahn, Junhyeong Park, Junyoung Sung, Kyungmin Lee, Minseong Han, Minsung Yoon, Sejune Joo, Seonil Son, Seungcheol Park, Seunggeun Cho, Seungjun Moon, Seungku Kim, Yonghoon Dong, Yongjin Cho, Youngchan Kim, Chang Hwan Kim, Dohyeon Kim, Heecheol Kim, Heewon Lee, Hensen Ahn, Hyungkyu Ryu, Hyunsoo Choi, Hyunsoo Shin, Jaeheon Jung, Jaewoo Kim, Jinwook Kim, Joochul Chang, Joonsoo Kim, Junghun Park, Jungwoo Park, Junho Cho, Junhyeok Park, Junwon Lee, Kangwook Lee, Kwanghoon Kim, Kyoungwhan Choe, Manoj Bhadu, Nayoung Oh, Sangjun Kim, Sangwoo Kim, Seunghoon Shim, Seunghyun Kim, Seungjun Lee, Seungyup Ka, Sungryol Yang, Wook Jung, Yashu Shukla, Yeonjae Lee, Yeonwoo Bae, <a href='https://alinlab.kaist.ac.kr/shin.html'>Jinwoo Shin§</a>"
     authors_short: "<b><u>Huiwon Jang</u>*§</b>, <a href='https://kingdy2002.github.io/'>Dongyoung Kim*§</a>, <a href='https://myungkyukoo.github.io/'>Myungkyu Koo*</a>, <a href='https://suhyeok-jang.github.io/'>Suhyeok Jang*</a>, <a href='https://ismty0805.github.io/'>Taeyoung Kim*</a>, et al., <a href='https://alinlab.kaist.ac.kr/shin.html'>Jinwoo Shin§</a>"
