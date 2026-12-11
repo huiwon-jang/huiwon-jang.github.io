@@ -108,6 +108,23 @@ $(document).ready(function() {
   }
   initThumbVideos();
 
+  // Publication cards: clicking the box (outside a link/button) opens the paper's main page.
+  function initCardLinks() {
+    document.querySelectorAll('.paper[data-href]').forEach(function (card) {
+      function go() { window.open(card.getAttribute('data-href'), '_blank', 'noopener'); }
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('a, button, video')) return;
+        if (window.getSelection && String(window.getSelection())) return; // text selection, not a click
+        go();
+      });
+      card.addEventListener('keydown', function (e) {
+        if (e.target !== card) return;
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+      });
+    });
+  }
+  initCardLinks();
+
   init();
 
 });

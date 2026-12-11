@@ -2,15 +2,17 @@
   Publication card: thumbnail on the left, text on the right; stacks into one column on phones.
   Params: paper, tag, short, nothumb. Uses the first entry of paper.figure as the thumbnail (none when nothumb=true);
   an .mp4 figure becomes a muted looping video (plays only while visible) with paper.figure_poster as its poster.
+  The whole card links to website (else arxiv, else paper_pdf); the buttons keep their own targets.
 {% endcomment %}
 {% assign thumb = "" %}
 {% if include.paper.figure and include.nothumb != true %}
   {% assign thumb = include.paper.figure | split: "," | first %}
 {% endif %}
-{% assign thumb_link = include.paper.website | default: include.paper.arxiv | default: include.paper.paper_pdf %}
-<div class="paper paper-fig{% if thumb == "" %} no-thumb{% endif %}">
+{% assign card_link = include.paper.website | default: include.paper.arxiv | default: include.paper.paper_pdf %}
+{% comment %} Clicking anywhere in the card (outside a button) opens card_link; see my_js.js. {% endcomment %}
+<div class="paper paper-fig{% if thumb == "" %} no-thumb{% endif %}"{% if card_link %} data-href="{{ card_link }}" role="link" tabindex="0"{% endif %}>
   {% if thumb != "" %}
-    {% if thumb_link %}<a class="paper-thumb" href="{{ thumb_link }}" target="_blank">{% else %}<span class="paper-thumb">{% endif %}
+    <span class="paper-thumb">
       {% if thumb contains ".mp4" %}
         <video muted loop playsinline preload="none"{% if include.paper.figure_poster %} poster="{{ include.paper.figure_poster | prepend: site.baseurl }}"{% endif %} aria-label="{{ include.paper.title | strip_html }} overview video">
           <source src="{{ thumb | prepend: site.baseurl }}" type="video/mp4">
@@ -18,7 +20,7 @@
       {% else %}
         <img src="{{ thumb | prepend: site.baseurl }}" alt="{{ include.paper.title | strip_html }} figure" loading="lazy">
       {% endif %}
-    {% if thumb_link %}</a>{% else %}</span>{% endif %}
+    </span>
   {% endif %}
   <div class="paper-body">
     <p class="title"><b>[{{ include.tag }}] {{ include.paper.title }}</b></p>
