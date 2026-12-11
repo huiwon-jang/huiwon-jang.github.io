@@ -58,15 +58,13 @@ h4 {
   padding: 14px 16px;
   margin-bottom: 14px;
   background: #fff;
-  border: 1px solid #e8e8e8;
   border-radius: 14px;
-  transition: background .15s ease, border-color .15s ease; }
+  transition: background .15s ease; }
 .paper-fig[data-href] {
   cursor: pointer; }
 .paper-fig[data-href]:hover,
 .paper-fig[data-href]:focus-visible {
   background: #f7f8fa;
-  border-color: #d5d5d5;
   outline: none; }
 .paper-fig .paper-thumb img,
 .paper-fig .paper-thumb video {
