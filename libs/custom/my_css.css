@@ -30,6 +30,11 @@ h4 {
   font-size: 13px; }
 #services .paper .title b {
   font-size: 15px; }
+.paper .authors a {
+  color: inherit;
+  font-weight: normal; }
+.paper .authors a:hover {
+  color: #0FA0CE; }
 .paper-buttons {
   margin-top: 5px }
 .paper .button {
